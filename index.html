@@ -7,8 +7,8 @@
   <meta name="description" content="An interactive gallery of real-time 3D models.">
   <title>Formroom — 3D Model Viewer</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-BJeu3kfu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BluhZa7A.css">
+  <script type="module" crossorigin src="./assets/index-DkC4gEcM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CaNHO71g.css">
 </head>
 <body>
   <header class="topbar">
@@ -55,6 +55,7 @@
           <div class="adjustments" id="adjustments" hidden>
             <label>Color <input type="color" id="design-color"></label>
             <label>Height <input type="range" id="design-height" min="0.65" max="1.45" step="0.05" value="1"></label>
+            <label id="part-control" hidden>Canopy width <input type="range" id="part-width" min="0.65" max="1.45" step="0.05" value="1"></label>
             <label>Width <input type="range" id="design-width" min="0.65" max="1.45" step="0.05" value="1"></label>
           </div>
           <p class="builder-status" id="builder-status" role="status">Pick a starter or describe one in the box.</p>
@@ -69,6 +70,7 @@
             <h2 id="model-name">Torus Knot</h2>
           </div>
           <canvas id="axis" width="64" height="64" aria-hidden="true"></canvas>
+          <span class="part-hint" id="part-hint" aria-hidden="true" hidden></span>
           <p class="gesture-hint">Drag to orbit <span>·</span> Scroll to zoom</p>
           <div class="zoom" aria-label="Zoom controls">
             <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
