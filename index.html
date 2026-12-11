@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="An interactive gallery of real-time 3D models.">
+  <title>Formroom — 3D Model Viewer</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BJeu3kfu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BluhZa7A.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i></span>formroom<span class="brand-dot">.</span></a>
+      <button class="help-button" id="help"><span aria-hidden="true">?</span> Controls</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1>3D Model Viewer</h1>
+        <p>Explore the model library or build a design of your own.</p>
+      </div>
+      <button class="primary-button" id="open-builder" type="button" aria-expanded="false" aria-controls="builder"><span aria-hidden="true">+</span> Build a model</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="library" aria-label="Model library">
+        <h2>Model library</h2>
+        <div class="models" id="models"></div>
+        <div class="details">
+          <h2>Geometry</h2>
+          <dl>
+            <div><dt>Vertices</dt><dd id="vertex-count">–</dd></div>
+            <div><dt>Triangles</dt><dd id="triangle-count">–</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+      <section class="viewer" aria-label="Interactive 3D viewer">
+        <section class="builder" id="builder" aria-labelledby="builder-title" hidden>
+          <div class="builder-heading">
+            <h2 id="builder-title">Model builder</h2>
+            <button type="button" class="export-button" id="export" disabled>Download GLB <span aria-hidden="true">↓</span></button>
+          </div>
+          <form id="build-form">
+            <label for="design-prompt" class="visually-hidden">Describe a design or edit</label>
+            <input id="design-prompt" type="text" maxlength="160" placeholder="Try “tall blue desk lamp”" required autocomplete="off">
+            <button class="primary-button" type="submit">Apply</button>
+          </form>
+          <div class="starters" id="starters" aria-label="Starter models"></div>
+          <div class="adjustments" id="adjustments" hidden>
+            <label>Color <input type="color" id="design-color"></label>
+            <label>Height <input type="range" id="design-height" min="0.65" max="1.45" step="0.05" value="1"></label>
+            <label>Width <input type="range" id="design-width" min="0.65" max="1.45" step="0.05" value="1"></label>
+          </div>
+          <p class="builder-status" id="builder-status" role="status">Pick a starter or describe one in the box.</p>
+        </section>
+        <div class="stage" id="stage">
+          <div class="floor" aria-hidden="true"></div>
+          <div class="shadow" aria-hidden="true"></div>
+          <img class="poster" id="poster" src="./models/torus-poster.webp" alt="" fetchpriority="high">
+          <canvas id="viewport" tabindex="0" aria-label="3D model. Use arrow keys to orbit and plus or minus to zoom."></canvas>
+          <div class="viewport-heading">
+            <div class="live"><i></i> <span id="view-status">Live viewport</span></div>
+            <h2 id="model-name">Torus Knot</h2>
+          </div>
+          <canvas id="axis" width="64" height="64" aria-hidden="true"></canvas>
+          <p class="gesture-hint">Drag to orbit <span>·</span> Scroll to zoom</p>
+          <div class="zoom" aria-label="Zoom controls">
+            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
+          <p class="error" id="error" hidden>WebGL is unavailable. Try opening the viewer in a browser with hardware acceleration enabled.</p>
+        </div>
+
+        <div class="toolbar" aria-label="Viewer controls">
+          <div class="modes" aria-label="Surface display">
+            <button id="solid" type="button" aria-pressed="true"><span class="mode-icon solid-icon" aria-hidden="true"></span> Solid</button>
+            <button id="wire" type="button" aria-pressed="false"><span class="mode-icon wire-icon" aria-hidden="true"></span> Wireframe</button>
+          </div>
+          <div class="actions">
+            <button id="rotate" type="button" aria-pressed="false"><span class="orbit-icon" aria-hidden="true">⟳</span> Auto-rotate</button>
+            <button id="reset" type="button"><span class="reset-icon" aria-hidden="true">↶</span> Reset view</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="controls">
+    <form method="dialog">
+      <div class="dialog-heading"><h2>Viewer controls</h2><button aria-label="Close controls">×</button></div>
+      <dl>
+        <div><dt>Orbit</dt><dd>Drag or use the arrow keys</dd></div>
+        <div><dt>Zoom</dt><dd>Scroll, pinch, or use + and −</dd></div>
+        <div><dt>Reset view</dt><dd>Press Home</dd></div>
+      </dl>
+    </form>
+  </dialog>
+</body>
+</html>
