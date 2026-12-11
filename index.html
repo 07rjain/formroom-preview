@@ -7,8 +7,8 @@
   <meta name="description" content="An interactive gallery of real-time 3D models.">
   <title>Formroom — 3D Model Viewer</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DM-Ar_bi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CaNHO71g.css">
+  <script type="module" crossorigin src="./assets/index-BAMO4knl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QRl-24nd.css">
 </head>
 <body>
   <header class="topbar">
@@ -55,8 +55,15 @@
           <div class="adjustments" id="adjustments" hidden>
             <label>Color <input type="color" id="design-color"></label>
             <label>Height <input type="range" id="design-height" min="0.65" max="1.45" step="0.05" value="1"></label>
-            <label id="part-control" hidden>Canopy width <input type="range" id="part-width" min="0.65" max="1.45" step="0.05" value="1"></label>
             <label>Width <input type="range" id="design-width" min="0.65" max="1.45" step="0.05" value="1"></label>
+          </div>
+          <div class="adjustments part-editor" id="part-editor" hidden>
+            <label>Part <select id="part-select"></select></label>
+            <label><span id="part-label">Part size</span> <input type="range" id="part-scale" min="0.65" max="1.45" step="0.05" value="1"></label>
+          </div>
+          <div class="cad-links" id="cad-links" hidden>
+            <a href="./models/raspberry-pi-4.jscad" download>Download JSCAD file</a>
+            <a href="https://openjscad.xyz/v2/" target="_blank" rel="noopener">Open JSCAD editor ↗</a>
           </div>
           <p class="builder-status" id="builder-status" role="status">Pick a starter or describe one in the box.</p>
         </section>
